@@ -1,0 +1,17 @@
+{
+  "name": "readme-illustrations",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Capture a product UI and render light and dark README illustrations with Chrome.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "demo": "node ../examples/demo.mjs",
+    "test": "node --test ../tests/cli.test.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.61.1"
+  }
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Contour — Wave editor</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: light-dark(#fff, #161d30);
+      --text: light-dark(#1e233c, #f2f5ff);
+      --muted: light-dark(#61667f, #a7b4cc);
+      --rule: light-dark(#e5e6ef, #333e54);
+      --primary: light-dark(#5145e7, #ada6ff);
+    }
+    * { box-sizing: border-box }
+    body { margin: 0; font: 16px system-ui, sans-serif; background: light-dark(#f3f4f9, #0e1322); color: var(--text) }
+    header, .row, label { display: flex; justify-content: space-between; align-items: center }
+    header { padding: 0 44px; height: 84px; border-bottom: 1px solid var(--rule); background: var(--paper) }
+    strong { display: flex; align-items: center; font-size: 23px; gap: 10px; letter-spacing: -.04em }
+    button { font: inherit; font-weight: 600; cursor: pointer; border: 0; color: var(--primary); background: none; padding: 0 }
+    #save { border-radius: 10px; background: var(--text); color: var(--paper); padding: 12px 20px }
+    main { display: grid; grid-template-columns: 690px 312px; gap: 30px; margin: 44px }
+    section, form { border-radius: 18px; background: var(--paper); box-shadow: 0 0 0 1px var(--rule); overflow: hidden }
+    section { height: 466px }
+    .row { padding: 0 24px; height: 64px; border-bottom: 1px solid var(--rule) }
+    .filename { display: flex; align-items: center; gap: 12px; font-weight: 600 }
+    .filename::before { content: ''; width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(45deg,#00cebf, #6235ef 75%) }
+    .size { color: var(--muted); font: 14px ui-monospace, monospace }
+    #wave { display: block; width: 100%; height: 402px; background: radial-gradient(ellipse at 65% 90%, #8478ff1a, transparent 70%) }
+    @media (prefers-color-scheme: dark) {
+      #wave { filter: brightness(1.3) }
+    }
+    form { align-self: start; height: 316px }
+    fieldset { border: 0; padding: 20px 24px; margin: 0 }
+    output { color: var(--primary); font-variant-numeric: tabular-nums; font-weight: 600 }
+    input { width: 100%; margin: 12px 0 22px; height: 16px; accent-color: var(--primary); cursor: pointer }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>
+      <svg width="36" height="32" viewBox="0 0 36 32" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round">
+        <path d="M2 12Q10 -2 18 8T34 4M2 20Q10 6 18 16T34 12M2 28Q10 14 18 24T34 20"/>
+      </svg>
+      Contour
+    </strong>
+    <button id="save">Export SVG ↓</button>
+  </header>
+  <main>
+    <section>
+      <div class="row"><span class="filename">Pacific.svg</span><span class="size">1380 × 804</span></div>
+      <svg id="wave" viewBox="0 0 690 402" width="1380" height="804" xmlns="http://www.w3.org/2000/svg" aria-label="Wave preview">
+        <defs>
+          <linearGradient id="ocean" gradientUnits="userSpaceOnUse" x1="0" y1="260" x2="680" y2="90">
+            <stop stop-color="#00bfad"/><stop offset=".32" stop-color="#098fe9"/>
+            <stop offset=".60" stop-color="#5144f9"/><stop offset=".85" stop-color="#9c55fd"/>
+            <stop offset="1" stop-color="#ef77cb"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#ocean)" stroke-width="1.8"></g>
+      </svg>
+    </section>
+    <form>
+      <div class="row"><b>Wave settings</b><button type="reset">Reset</button></div>
+      <fieldset>
+        <label for="amplitude">Amplitude <output for="amplitude"></output></label>
+        <input id="amplitude" type="range" min="0" max="140" value="62">
+        <label for="density">Lines <output for="density"></output></label>
+        <input id="density" type="range" min="5" max="90" value="52">
+        <label for="phase">Phase <output for="phase"></output></label>
+        <input id="phase" type="range" min="0" max="360" value="120">
+      </fieldset>
+    </form>
+  </main>
+  <script>
+    const wave = document.querySelector('#wave')
+    const form = document.querySelector('form')
+    function draw() {
+      const [amplitude, lines, phase] = Array.from(form.querySelectorAll('input'), (input) => {
+        form.querySelector('output[for="' + input.id + '"]').value = input.value + (input.id === 'phase' ? '°' : '')
+        return input.valueAsNumber
+      })
+      const group = wave.querySelector('g')
+      group.replaceChildren()
+      for (let i = 0; i < lines; i++) {
+        const t = i / (lines - 1)
+        const points = []
+        for (let x = -4; x <= 696; x += 3) {
+          const a = x / 690 * Math.PI * 2
+          const offset = Math.sin(a * 1.28 - t * phase * Math.PI / 180 + .6)
+          const y = 201 + (t - .5) * 115 + amplitude * (offset + .38 * Math.sin(a * 2.25 + t * 3 - 2.2))
+          points.push(x + ',' + y.toFixed(1))
+        }
+        const line = document.createElementNS(wave.namespaceURI, 'polyline')
+        line.setAttribute('points', points.join(' '))
+        group.append(line)
+      }
+    }
+    form.addEventListener('input', draw)
+    // The browser restores both inputs and outputs after the reset event.
+    form.addEventListener('reset', () => requestAnimationFrame(draw))
+    document.querySelector('#save').addEventListener('click', () => {
+      const link = document.createElement('a')
+      link.download = 'Pacific.svg'
+      link.href = URL.createObjectURL(new Blob([wave.outerHTML], { type: 'image/svg+xml' }))
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+    })
+    draw()
+  </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "README Illustrations"
+  short_description: "Create README feature graphics from real screenshots"
+  default_prompt: "Use $readme-illustrations to turn this project’s UI into light and dark GitHub README graphics."

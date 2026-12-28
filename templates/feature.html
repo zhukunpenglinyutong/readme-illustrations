@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>README Illustrations</title>
+    <link rel="stylesheet" href="base.css">
+    <style>
+      /* Match the capture viewport in examples/scene.mjs, before scaling. */
+      .stage {
+        --shot-w: 1120px;
+        --shot-h: 640px;
+        --shot: url(sample/main-light.png);
+      }
+      @media (prefers-color-scheme: dark) {
+        .stage { --shot: url(sample/main-dark.png) }
+      }
+
+      .preview {
+        --x: 44px;
+        --y: 128px;
+        --w: 690px;
+        --h: 466px;
+        --k: 0.83;
+        left: 0;
+        top: 56px;
+      }
+      .controls {
+        --x: 764px;
+        --y: 128px;
+        --w: 312px;
+        --h: 316px;
+        --k: 0.91;
+        left: 358px;
+        top: 260px;
+      }
+      .copy { left: 66px; gap: 24px }
+      .headline { font-size: 68px; letter-spacing: -.055em; line-height: 1.03 }
+      .lede { font-size: 22px; line-height: 1.5; max-width: 365px; text-wrap: pretty }
+      .eyebrow {
+        background: none;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-transform: uppercase;
+        letter-spacing: .12em;
+        padding: 0;
+        color: var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas" data-tint="violet">
+      <div class="dots"></div>
+      <div class="copy">
+        <span class="eyebrow">
+          <svg class="accent" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M2 9 15 2l13 7-13 7z" fill="currentColor"/>
+            <path d="m2 15 13 7 13-7M2 21l13 7 13-7"/>
+          </svg>
+          Agent skill
+        </span>
+        <h1 class="headline">README<br>Illustrations</h1>
+        <p class="lede">Turn real screenshots into feature graphics for GitHub, in light and dark.</p>
+      </div>
+      <div class="stage">
+        <div class="crop preview"></div>
+        <div class="crop controls"></div>
+      </div>
+    </div>
+  </body>
+</html>

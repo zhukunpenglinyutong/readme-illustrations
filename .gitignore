@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+*.log
+
+# Raw product screenshots can contain account details, even outside the visible crop.
+shots/
+*-failed.png
+/artifacts/
+/illustrations-out/
+/coverage/
