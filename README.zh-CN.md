@@ -25,6 +25,18 @@
 | --- | --- |
 | ![待提交的文件和逐行差异](assets/showcase/desktop-zh.webp) | ![用演示数据呈现 Token 总量和每日用量](assets/showcase/vscode-zh.webp) |
 
+## 让 AI 帮你安装
+
+把这段话发给 Codex 或 Claude Code。
+
+```text
+帮我按仓库说明，把这个 Skill 装到当前助手的个人技能目录。
+装好依赖后跑一下自带的示例，把生成的浅色和深色两张图给我看看。
+https://github.com/zhukunpenglinyutong/readme-illustrations
+```
+
+看到两张图后，就可以直接[给自己的项目配图](#配合编程助手使用)了。
+
 ## 先跑一次示例
 
 准备 **Node.js 20 或更高版本**、npm 和 Google Chrome。使用其他 Chromium 浏览器时，把环境变量 `CHROMIUM_PATH` 设为可执行文件的完整路径。脚本依赖 `playwright-core`，安装时不会下载浏览器。
@@ -40,14 +52,14 @@ npm run demo --prefix scripts
 
 ## 配合编程助手使用
 
-如果希望在多个项目中使用，克隆时选下表中的一个目录作为目标路径，进入该目录后按上面的步骤安装依赖。
+如果助手已经装好了 Skill，打开要配图的项目，新开一个会话，按下表调用。手动安装时，将仓库克隆到对应的个人安装目录，再进入该目录安装依赖。
 
 | 编程助手 | 个人安装目录 | 在新会话中调用 |
 | --- | --- | --- |
 | [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/readme-illustrations` | `$readme-illustrations` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/readme-illustrations` | `/readme-illustrations` |
 
-其他助手可以直接读取 [SKILL.md](SKILL.md)，请保留整个目录。接下来打开**要配图的产品项目**，告诉助手你准备展示哪项功能。
+其他助手可以直接读取 [SKILL.md](SKILL.md)，请保留整个目录。调用时，告诉助手你想展示哪项功能。
 
 > 用 README Illustrations 做一张介绍代码审查的配图。启动本地网页，用演示数据展示如何选中文件、预览差异。分别导出浅色和深色版本，先给我看图，暂时别改 README。
 

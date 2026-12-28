@@ -25,6 +25,19 @@ This [JetBrains CC GUI](https://github.com/zhukunpenglinyutong/jetbrains-cc-gui)
 | --- | --- |
 | ![A file list beside the staged changes](assets/showcase/desktop-en.webp) | ![Token totals and a daily usage chart with example data](assets/showcase/vscode-en.webp) |
 
+## Install with Codex or Claude Code
+
+Send this prompt to your coding agent.
+
+```text
+Follow the instructions in this repository to install the skill
+in your personal skills directory. Install the dependencies,
+run the bundled demo, and show me the light and dark images.
+https://github.com/zhukunpenglinyutong/readme-illustrations
+```
+
+Once you see both images, skip ahead to [using the skill in your project](#use-with-an-agent).
+
 ## Try the demo
 
 You need **Node.js 20+**, npm and Google Chrome. To use another Chromium build, set `CHROMIUM_PATH` to its executable. The scripts use `playwright-core` and do not download a browser.
@@ -40,14 +53,14 @@ Open `artifacts/images/feature-light.webp` and `artifacts/images/feature-dark.we
 
 ## Use with an agent
 
-For a personal installation, clone into **one** of these folders instead of the default location above, then run the same dependency installation from the clone.
+If your agent installed the skill, open your project in a new session and use the command below. For a manual installation, clone into the folder for your agent and install the dependencies from that folder.
 
 | Agent | Clone destination | Invoke in a new session |
 | --- | --- | --- |
 | [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/readme-illustrations` | `$readme-illustrations` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/readme-illustrations` | `/readme-illustrations` |
 
-Other agents can read [SKILL.md](SKILL.md) directly. Keep the entire folder together. Open your **product project** and describe the feature you want to show.
+Other agents can read [SKILL.md](SKILL.md) directly. Keep the entire folder together. When you invoke the skill, describe the feature you want to show.
 
 > Use README Illustrations to show how a reviewer selects files and previews a diff. Run the local web app with demo data, make a light and a dark version, and show me the results before editing the README.
 
